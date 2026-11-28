@@ -3,7 +3,7 @@ import 'package:passc_ui/passc_ui.dart';
 
 void main() {
   test('toString no expone la contraseña', () {
-    const c = LoginCredentials(identifier: 'ana', password: 'secreto123');
+    const c = LoginCredentials(email: 'ana@example.com', password: 'secreto123');
     expect(c.toString(), isNot(contains('secreto123')));
   });
 }
