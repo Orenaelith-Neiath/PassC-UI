@@ -3,10 +3,16 @@ export 'src/contract/login_credentials.dart';
 export 'src/contract/login_handler.dart';
 export 'src/contract/login_result.dart';
 export 'src/http/http_login_handler.dart';
+export 'src/contract/register_credentials.dart';
+export 'src/contract/register_handler.dart';
+export 'src/contract/register_result.dart';
+export 'src/http/http_register_handler.dart';
 
 // Formulario
 export 'src/ui/passc_login_form.dart';
 export 'src/ui/passc_login_texts.dart';
+export 'src/ui/passc_register_form.dart';
+export 'src/ui/passc_register_texts.dart';
 
 // Sistema de diseño: Living Liquid Neumorphism / Soft Organic Liquid
 export 'src/design/depth.dart';

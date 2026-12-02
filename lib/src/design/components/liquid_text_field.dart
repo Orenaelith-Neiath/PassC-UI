@@ -19,7 +19,11 @@ class LiquidTextField extends StatefulWidget {
     this.validator,
     this.onFieldSubmitted,
     this.suffix,
+    this.minLines,
+    this.maxLines = 1,
     super.key,
+
+
   });
 
   final TextEditingController controller;
@@ -31,6 +35,8 @@ class LiquidTextField extends StatefulWidget {
   final Iterable<String>? autofillHints;
   final FormFieldValidator<String>? validator;
   final ValueChanged<String>? onFieldSubmitted;
+  final int? minLines;
+  final int? maxLines;
 
   /// Widget al final del campo (ej. el ojo de mostrar contraseña).
   final Widget? suffix;
@@ -81,6 +87,8 @@ class _LiquidTextFieldState extends State<LiquidTextField> {
         obscureText: widget.obscureText,
         keyboardType: widget.keyboardType,
         textInputAction: widget.textInputAction,
+        minLines: widget.minLines,
+        maxLines: widget.maxLines,
         autofillHints: widget.autofillHints,
         validator: widget.validator,
         onFieldSubmitted: widget.onFieldSubmitted,
@@ -98,6 +106,7 @@ class _LiquidTextFieldState extends State<LiquidTextField> {
           filled: false,
           border: InputBorder.none,
           enabledBorder: InputBorder.none,
+          alignLabelWithHint: (widget.maxLines ?? 2) > 1,
           focusedBorder: InputBorder.none,
           disabledBorder: InputBorder.none,
           errorBorder: InputBorder.none,
