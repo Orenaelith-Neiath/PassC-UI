@@ -22,7 +22,7 @@ void main() {
     final handler = _FakeHandler(const LoginSuccess());
     await tester.pumpWidget(_wrap(PassCLoginForm(handler: handler)));
 
-    await tester.tap(find.byType(FilledButton));
+    await tester.tap(find.byType(LiquidButton));
     await tester.pump();
 
     expect(handler.received, isNull);
@@ -35,7 +35,7 @@ void main() {
 
     await tester.enterText(find.byType(TextFormField).first, ' ana@example.com ');
     await tester.enterText(find.byType(TextFormField).last, 'secreto');
-    await tester.tap(find.byType(FilledButton));
+    await tester.tap(find.byType(LiquidButton));
     await tester.pumpAndSettle();
 
     expect(handler.received?.email, 'ana@example.com');
@@ -52,7 +52,7 @@ void main() {
 
     await tester.enterText(find.byType(TextFormField).first, 'ana@example.com');
     await tester.enterText(find.byType(TextFormField).last, 'secreto');
-    await tester.tap(find.byType(FilledButton));
+    await tester.tap(find.byType(LiquidButton));
     await tester.pumpAndSettle();
 
     expect(received?.data['accessToken'], 'abc');

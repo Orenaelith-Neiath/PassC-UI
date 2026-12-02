@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import '../contract/login_credentials.dart';
 import '../contract/login_handler.dart';
 import '../contract/login_result.dart';
+import '../design/components/liquid_button.dart';
+import '../design/components/liquid_text_field.dart';
 import 'passc_login_texts.dart';
 
 class PassCLoginForm extends StatefulWidget {
@@ -85,50 +87,66 @@ class _PassCLoginFormState extends State<PassCLoginForm> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            TextFormField(
+            LiquidTextField(
               controller: _email,
+              label: t.emailLabel,
               enabled: !_loading,
-              decoration: InputDecoration(labelText: t.emailLabel),
               keyboardType: TextInputType.emailAddress,
               autofillHints: const [AutofillHints.email],
               textInputAction: TextInputAction.next,
               validator: _required,
             ),
-            const SizedBox(height: 16),
-            TextFormField(
+            const SizedBox(height: 20),
+            LiquidTextField(
               controller: _password,
+              label: t.passwordLabel,
               enabled: !_loading,
               obscureText: _obscure,
-              decoration: InputDecoration(
-                labelText: t.passwordLabel,
-                suffixIcon: IconButton(
-                  tooltip: _obscure ? t.showPasswordTooltip : t.hidePasswordTooltip,
-                  icon: Icon(_obscure ? Icons.visibility : Icons.visibility_off),
-                  onPressed: () => setState(() => _obscure = !_obscure),
-                ),
-              ),
               autofillHints: const [AutofillHints.password],
               textInputAction: TextInputAction.done,
               onFieldSubmitted: (_) => _submit(),
               validator: (v) => (v == null || v.isEmpty) ? t.requiredField : null,
+              suffix: IconButton(
+                tooltip: _obscure ? t.showPasswordTooltip : t.hidePasswordTooltip,
+                icon: Icon(_obscure ? Icons.visibility : Icons.visibility_off),
+                onPressed: () => setState(() => _obscure = !_obscure),
+              ),
             ),
             if (_error != null) ...[
-              const SizedBox(height: 12),
-              Text(
-                _error!,
-                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              const SizedBox(height: 14),
+              // Icono + texto: el error no depende solo del color.
+              Semantics(
+                liveRegion: true,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(
+                      Icons.error_outline,
+                      size: 18,
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        _error!,
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.error,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ],
-            const SizedBox(height: 24),
-            FilledButton(
-              onPressed: _loading ? null : _submit,
-              child: _loading
-                  ? const SizedBox(
-                height: 20,
-                width: 20,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              )
-                  : Text(t.submitLabel),
+            // Margen para que el relieve del botón no quede recortado.
+            Padding(
+              padding: const EdgeInsets.fromLTRB(8, 24, 8, 12),
+              child: LiquidButton(
+                filled: true,
+                loading: _loading,
+                onPressed: _submit,
+                child: Text(t.submitLabel),
+              ),
             ),
           ],
         ),
